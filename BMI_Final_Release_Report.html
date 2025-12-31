@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; line-height: 1.6; color: #333; background-color: #fdfdfd; }
+    h1 { text-align: center; color: #2E7D32; border-bottom: 3px solid #2E7D32; padding-bottom: 10px; }
+    h2 { background-color: #e8f5e9; padding: 10px; border-left: 5px solid #2E7D32; margin-top: 35px; color: #1b5e20; }
+    h3 { color: #444; margin-top: 25px; border-bottom: 1px solid #ccc; display: inline-block; padding-bottom: 5px; }
+    
+    /* টেবিল ডিজাইন */
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); background: white; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+    th { background-color: #2E7D32; color: white; font-weight: bold; }
+    tr:nth-child(even) { background-color: #f9f9f9; }
+    tr:hover { background-color: #f1f1f1; }
+
+    /* স্ট্যাটাস কালার */
+    .pass { color: green; font-weight: bold; }
+    .fail { color: red; font-weight: bold; }
+    .average { color: #e67e22; font-weight: bold; }
+    .fixed { color: blue; font-weight: bold; }
+    
+    /* ইনফো বক্স */
+    .box { background: #e8f5e9; padding: 20px; border-radius: 8px; border: 1px solid #c8e6c9; margin-bottom: 20px; }
+    
+    /* স্কোর ব্যাজ */
+    .score-badge { display: inline-block; padding: 6px 12px; border-radius: 20px; color: white; font-weight: bold; font-size: 0.9em;}
+    .bg-green { background-color: #00c853; }
+</style>
+</head>
+<body>
+
+    <h1>📄 Final Software Test Report</h1>
+    
+    <div class="box">
+        <p><strong>Project Name:</strong> BMI Calculator Web Application</p>
+        <p><strong>Date:</strong> December 19, 2025</p>
+        <p><strong>Tested By:</strong> QA Engineer</p>
+        <p><strong>Scope:</strong> Full Stack Testing (Functional & Non-Functional)</p>
+    </div>
+
+    <h2>1. Executive Summary</h2>
+    <p>The BMI Calculator application has undergone rigorous testing. We performed <strong>UI Automation</strong>, <strong>Unit Logic Verification</strong>, and extensive <strong>Boundary Value Analysis (Negative Testing)</strong>. The system successfully handles invalid inputs (negative numbers, text) without crashing. Additionally, the application achieved a <strong>100/100</strong> Performance score.</p>
+
+    <h2>2. Test Execution Summary</h2>
+    <table>
+        <tr>
+            <th>Test Category</th>
+            <th>Total Tests</th>
+            <th>Passed</th>
+            <th>Pass Rate</th>
+        </tr>
+        <tr>
+            <td>UI Automation (Selenium)</td>
+            <td>3</td>
+            <td>3</td>
+            <td class="pass">100%</td>
+        </tr>
+        <tr>
+            <td>Unit Testing (Logic)</td>
+            <td>2</td>
+            <td>2</td>
+            <td class="pass">100%</td>
+        </tr>
+        <tr>
+            <td><strong>Boundary & Negative Testing</strong></td>
+            <td><strong>6</strong></td>
+            <td><strong>6</strong></td>
+            <td class="pass">100%</td>
+        </tr>
+        <tr>
+            <td>Performance (Lighthouse)</td>
+            <td>4</td>
+            <td>4</td>
+            <td class="pass">100%</td>
+        </tr>
+        <tr style="background-color: #e0f2f1; font-weight: bold;">
+            <td><strong>TOTAL</strong></td>
+            <td><strong>15</strong></td>
+            <td><strong>15</strong></td>
+            <td class="pass">100%</td>
+        </tr>
+    </table>
+
+    <h2>3. Defect Report (Bugs Fixed)</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Issue</th>
+            <th>Severity</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>BUG_001</td>
+            <td>Calculation Logic Error for 'Obese' class</td>
+            <td>High</td>
+            <td class="fixed">✅ Fixed</td>
+        </tr>
+        <tr>
+            <td>BUG_002</td>
+            <td>System crash on Zero input</td>
+            <td>Medium</td>
+            <td class="fixed">✅ Fixed</td>
+        </tr>
+    </table>
+
+    <h2>4. Detailed Test Results</h2>
+    
+    <h3>4.1 UI Automation (Happy Path)</h3>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Scenario</th>
+            <th>Input (H/W)</th>
+            <th>Expected Result</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>UI_01</td>
+            <td>Verify Normal Weight</td>
+            <td>177 / 58</td>
+            <td>"Normal : 18.51"</td>
+            <td class="pass">PASS ✅</td>
+        </tr>
+        <tr>
+            <td>UI_02</td>
+            <td>Verify Obese Category</td>
+            <td>160 / 90</td>
+            <td>"Obese : 35.16"</td>
+            <td class="pass">PASS ✅</td>
+        </tr>
+        <tr>
+            <td>UI_03</td>
+            <td>Verify Height Validation</td>
+            <td>0 / 50</td>
+            <td>"Provide valid Height!"</td>
+            <td class="pass">PASS ✅</td>
+        </tr>
+    </table>
+
+    <h3>4.2 Boundary Value Analysis & Negative Testing 🚧</h3>
+    <p><em>Testing with invalid, negative, and extreme inputs to check system stability.</em></p>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Test Scenario</th>
+            <th>Input Data</th>
+            <th>Actual Output</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>NEG_01</td>
+            <td>Data Type Check (String)</td>
+            <td>H: 100, W: "xyz"</td>
+            <td>Provide valid Height & Weight!</td>
+            <td class="pass">PASS ✅</td>
+        </tr>
+        <tr>
+            <td>NEG_02</td>
+            <td>Negative Height</td>
+            <td>H: -170, W: 65</td>
+            <td>Provide valid Height & Weight!</td>
+            <td class="pass">PASS ✅</td>
+        </tr>
+        <tr>
+            <td>NEG_03</td>
+            <td>Negative Weight</td>
+            <td>H: 160, W: -70</td>
+            <td>Provide valid Height & Weight!</td>
+            <td class="pass">PASS ✅</td>
+        </tr>
+        <tr>
+            <td>NEG_04</td>
+            <td>Double Negative Input</td>
+            <td>H: -150, W: -50</td>
+            <td>Provide valid Height & Weight!</td>
+            <td class="pass">PASS ✅</td>
+        </tr>
+        <tr>
+            <td>NEG_05</td>
+            <td>Decimal Negative</td>
+            <td>H: 170, W: -10.5</td>
+            <td>Provide valid Height & Weight!</td>
+            <td class="pass">PASS ✅</td>
+        </tr>
+        <tr>
+            <td>NEG_06</td>
+            <td>Extreme Negative Value</td>
+            <td>H: -9999, W: -9999</td>
+            <td>Provide valid Height & Weight!</td>
+            <td class="pass">PASS ✅</td>
+        </tr>
+    </table>
+
+    <h3>4.3 Performance (Google Lighthouse)</h3>
+    <table>
+        <tr>
+            <th>Category</th>
+            <th>Score</th>
+            <th>Verdict</th>
+        </tr>
+        <tr>
+            <td>Performance 🚀</td>
+            <td><span class="score-badge bg-green">100 / 100</span></td>
+            <td class="pass">Excellent</td>
+        </tr>
+        <tr>
+            <td>Best Practices 🛡️</td>
+            <td><span class="score-badge bg-green">96 / 100</span></td>
+            <td class="pass">Excellent</td>
+        </tr>
+        <tr>
+            <td>SEO 🔍</td>
+            <td><span class="score-badge bg-green">90 / 100</span></td>
+            <td class="pass">Good</td>
+        </tr>
+        <tr>
+            <td>Accessibility ♿</td>
+            <td><span class="score-badge bg-green">84 / 100</span></td>
+            <td class="average">Good</td>
+        </tr>
+    </table>
+
+    <h2>5. Final Conclusion</h2>
+    <p>The application is robust and secure. It correctly calculates BMI for valid inputs and successfully blocks all invalid or negative inputs during the <strong>Negative Testing phase</strong>. No critical bugs were found.</p>
+    
+    <div style="text-align: center; margin-top: 40px; padding: 20px; border: 2px dashed #2E7D32; background-color: #f1f8e9;">
+        <h2 style="margin:0; border:none; background:none;">🚀 SHIP IT! READY FOR DEPLOYMENT</h2>
+        <p>Signed off by QA Team</p>
+    </div>
+
+</body>
+</html>
